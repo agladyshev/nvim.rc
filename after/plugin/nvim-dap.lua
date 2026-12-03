@@ -27,6 +27,20 @@ dap.configurations.c = {
         end,
     },
     {
+        name = "Launch in terminal",
+        type = "codelldb",
+        request = "launch",
+        terminal = "integrated",
+        program = function()
+            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+        end,
+        cwd = "${workspaceFolder}",
+        stopOnEntry = false,
+        args = function()
+            return vim.split(vim.fn.input("Args: "), "%s+", { trimempty = true })
+        end,
+    },
+    {
         name = "Attach to process",
         type = "codelldb",
         request = "attach",
